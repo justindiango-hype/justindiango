@@ -94,6 +94,7 @@ export function TravelBolt() {
       if (!hero) return;
       let target: Box = hero;
       let spin = 0;
+      let opacity = 1;
 
       if (S) {
         const lead = read("lead") ?? hero;
@@ -113,17 +114,28 @@ export function TravelBolt() {
           const k = inOut(clamp((t - S.slide * 0.5) / (S.slide * 0.45)));
           target = mix(lead, work, k);
           spin = 80 * (1 - k);
+          // Near the end of the gallery the bolt leaves the screen, so it is gone before "Yours could be here." appears.
+          const vh = window.innerHeight;
+          opacity = 1 - clamp((y - (S.galleryEndY - 0.9 * vh)) / (0.6 * vh));
         } else {
-          // After the last project: grow, spin up.
+          // After the last project the bolt steps aside while "Yours could be here." is struck. Then it appears
+          // in the middle, grows and spins up faster and faster.
           const g = clamp((y - S.galleryEndY) / Math.max(1, S.endY - S.galleryEndY));
-          target = mix(work, big(), g * g * (3 - 2 * g));
-          spin = g * g * 2600;
+          const gg = clamp((g - 0.5) / 0.5);
+          const b = big();
+          const small: Box = { x: b.x + (b.s * BASE * 0.4) / 1, y: b.y + (b.s * BASE * 0.4) / 1, s: b.s * 0.2 };
+          target = mix(small, b, gg * gg * (3 - 2 * gg));
+          spin = gg * gg * 2600 + (gg > 0 ? 200 : 0);
+          opacity = gg > 0 ? clamp(gg / 0.15) : 0;
         }
       }
 
       let out = target;
       if (blend.k < 1 && blend.from) out = mix(blend.from, target, blend.k);
       shown = out;
+      const shownOpacity = boomed ? 1 : opacity;
+      el.style.opacity = String(shownOpacity);
+      bolt.current?.setPaused(shownOpacity < 0.01);
       el.style.transform = `translate3d(${out.x.toFixed(1)}px, ${out.y.toFixed(1)}px, 0) scale(${out.s.toFixed(4)})`;
       bolt.current?.setSpin(spin);
     };

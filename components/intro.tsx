@@ -69,11 +69,11 @@ export function IntroPanel({ className = "" }: { className?: string }) {
       <div className="relative mx-auto flex w-full max-w-[90rem] flex-1 items-center px-5 sm:px-8">
         <p
           data-statement
-          className="max-w-[19ch] text-[clamp(1.9rem,min(4.6vw,8.6svh),5.2rem)] font-extrabold leading-[1.02] tracking-[-0.04em]"
+          className="max-w-[26ch] text-[clamp(1.9rem,min(4.6vw,8.6svh),5.2rem)] font-extrabold leading-[1.02] tracking-[-0.04em]"
         >
           {words.map(({ w, accent }, i) => (
             <span key={i}>
-              <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
+              <span className="-mb-[0.12em] -mr-[0.1em] inline-block overflow-hidden pb-[0.12em] pr-[0.1em] align-bottom">
                 <span data-word-inner className="inline-block origin-bottom-left will-change-transform">
                   {accent ? (
                     <span data-word-accent className="inline-block origin-bottom-left">
@@ -86,7 +86,7 @@ export function IntroPanel({ className = "" }: { className?: string }) {
                   )}
                 </span>
               </span>
-              {i < words.length - 1 ? " " : ""}
+              {i < words.length - 1 ? (w.endsWith(".") ? <br /> : " ") : ""}
             </span>
           ))}
         </p>

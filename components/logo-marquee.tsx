@@ -22,7 +22,7 @@ export function LogoMarquee({ items, className = "" }: { items: string[]; classN
     let x = 0;
     let dir = 1;
     let boost = 0;
-    const base = 0.45; // px per frame at rest
+    const base = 0.45; // px per 60fps frame at rest
 
     const st = ScrollTrigger.create({
       onUpdate: (self) => {
@@ -32,13 +32,16 @@ export function LogoMarquee({ items, className = "" }: { items: string[]; classN
       },
     });
 
-    const tick = () => {
+    const tick = (_time: number, deltaTime: number) => {
+      // Nothing to draw once the about screen has been scrolled past.
+      if (window.__workY && window.scrollY > window.__workY) return;
+      const f = Math.min(deltaTime, 50) / 16.667; // same speed on 60, 120 and 144Hz screens
       const half = el.scrollWidth / 2;
-      boost *= 0.94; // ease back to the resting drift
-      x -= (base + boost) * dir;
+      boost *= Math.pow(0.94, f); // ease back to the resting drift
+      x -= (base + boost) * dir * f;
       if (x <= -half) x += half;
       if (x > 0) x -= half;
-      gsap.set(el, { x });
+      el.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
     };
     gsap.ticker.add(tick);
     return () => {

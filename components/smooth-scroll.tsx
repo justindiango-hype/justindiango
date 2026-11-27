@@ -35,6 +35,7 @@ export function SmoothScroll() {
       const target = id === "#top" ? 0 : id === "#work" && window.__workY ? window.__workY : document.querySelector<HTMLElement>(id);
       if (target === null) return;
       e.preventDefault();
+      window.__noStrike = performance.now() + 2500;
       if (lenis) lenis.scrollTo(target, { duration: 1.4, force: true });
       else if (typeof target === "number") window.scrollTo({ top: target });
       else target.scrollIntoView();

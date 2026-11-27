@@ -15,7 +15,7 @@ export const ordered = [...projects.filter((p) => p.featured), ...projects.filte
 export const WORK_BG =
   "radial-gradient(70% 65% at 88% 105%, rgba(15,127,196,0.42), transparent 70%), radial-gradient(55% 50% at 30% -10%, rgba(15,127,196,0.22), transparent 70%), linear-gradient(180deg, #01047B 0%, #01047B 55%, #000366 100%)";
 
-export function WorkPanel({ className = "", onOpen, bg = true }: { className?: string; onOpen: (p: Project) => void; bg?: boolean }) {
+export function WorkPanel({ className = "", onOpen, bg = true, fly = false }: { className?: string; onOpen: (p: Project) => void; bg?: boolean; fly?: boolean }) {
   const featured = ordered[0];
   const rest = ordered.slice(1);
   return (
@@ -30,7 +30,19 @@ export function WorkPanel({ className = "", onOpen, bg = true }: { className?: s
       />
 
       <div data-shake className="absolute inset-0">
-        {/* Fixed title: stays put while the projects move */}
+        {fly && (
+          <>
+            <h2 className="sr-only">{`${work.title.replace(/\*/g, "")} ${work.year}`}</h2>
+            {/* The traveling bolt spins here, small, while you browse the work */}
+            <span
+              data-bolt-slot="work"
+              aria-hidden="true"
+              className="pointer-events-none absolute left-5 top-24 z-20 block aspect-square w-[clamp(56px,7vw,110px)] sm:left-8"
+            />
+          </>
+        )}
+        {!fly && (
+          <>
         <div className="absolute inset-x-0 top-0 z-20 px-5 pt-24 sm:px-8 lg:inset-y-0 lg:right-auto lg:flex lg:w-[36vw] lg:flex-col lg:justify-center lg:pt-0">
           <h2 className="display relative text-[clamp(3.6rem,16vw,6rem)] lg:text-[clamp(4rem,min(8.6vw,19svh),10rem)]" aria-label={`${work.title.replace(/\*/g, "")} ${work.year}`}>
             {/* The traveling bolt spins here, small, while you browse the work: beside "THE" on phones, on top of the title on desktop */}
@@ -51,17 +63,33 @@ export function WorkPanel({ className = "", onOpen, bg = true }: { className?: s
           </p>
         </div>
 
-        {/* The moving gallery */}
+          </>
+        )}
+
+        {/* The gallery. With motion it is a 3D fly-through: every project hangs at its own depth and
+            scrolling carries the group toward you (side-stage.tsx drives it). Without motion: a plain scrolling row. */}
         <div
           data-work-viewport
-          className="absolute inset-x-0 bottom-0 top-[44svh] overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_5%,#000_95%,transparent)] lg:inset-y-0 lg:left-[36vw]"
+          className={`absolute overflow-hidden ${fly ? "inset-0" : "inset-x-0 bottom-0 top-[44svh] lg:inset-y-0 lg:left-[36vw]"} [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_96%,transparent)]`}
+          style={fly ? { perspective: "1000px" } : undefined}
         >
-          <div data-work-track className="flex h-full w-max items-center gap-[12vw] px-[6vw] will-change-transform sm:gap-16 lg:gap-20 lg:pl-[3vw] motion-reduce:w-full motion-reduce:overflow-x-auto">
-            <Card project={featured} featured onOpen={onOpen} />
+          <div
+            data-work-track
+            className={
+              fly
+                ? "pointer-events-none absolute inset-0 will-change-transform [transform-style:preserve-3d]"
+                : "flex h-full w-max items-center gap-[12vw] px-[6vw] will-change-transform sm:gap-16 lg:gap-20 lg:pl-[3vw] motion-reduce:w-full motion-reduce:overflow-x-auto"
+            }
+          >
+            <Card project={featured} featured fly={fly} onOpen={onOpen} />
             {rest.map((p) => (
-              <Card key={p.name} project={p} onOpen={onOpen} />
+              <Card key={p.name} project={p} fly={fly} onOpen={onOpen} />
             ))}
-            <div className="flex w-[60vw] shrink-0 flex-col justify-center sm:w-[30vw] lg:w-[22vw]">
+            {!fly && (
+            <div
+              data-card-end
+              className="flex w-[60vw] shrink-0 flex-col justify-center sm:w-[30vw] lg:w-[22vw]"
+            >
               <a href="#contact" className="display block text-[clamp(2.4rem,4.6vw,4.8rem)] transition-colors duration-300 hover:text-acid">
                 Yours
                 <br />
@@ -70,6 +98,7 @@ export function WorkPanel({ className = "", onOpen, bg = true }: { className?: s
                 <span className="text-acid">here →</span>
               </a>
             </div>
+            )}
           </div>
         </div>
       </div>
@@ -77,15 +106,17 @@ export function WorkPanel({ className = "", onOpen, bg = true }: { className?: s
   );
 }
 
-function Card({ project, featured = false, onOpen }: { project: Project; featured?: boolean; onOpen: (p: Project) => void }) {
+function Card({ project, featured = false, fly = false, onOpen }: { project: Project; featured?: boolean; fly?: boolean; onOpen: (p: Project) => void }) {
   return (
     <button
       type="button"
       data-card
       onClick={() => onOpen(project)}
       aria-label={`Open ${project.name}`}
-      className={`group relative shrink-0 text-left ${
-        featured ? "w-[86vw] sm:w-[60vw] lg:w-[min(46vw,105svh)]" : "w-[78vw] sm:w-[48vw] lg:w-[min(36vw,82svh)]"
+      className={`group text-left ${
+        fly
+          ? "pointer-events-auto absolute left-1/2 top-1/2 w-[60vw] sm:w-[44vw] lg:w-[min(30vw,66svh)]"
+          : `relative shrink-0 ${featured ? "w-[86vw] sm:w-[60vw] lg:w-[min(46vw,105svh)]" : "w-[78vw] sm:w-[48vw] lg:w-[min(36vw,82svh)]"}`
       }`}
     >
       <div data-fly>
@@ -98,7 +129,10 @@ function Card({ project, featured = false, onOpen }: { project: Project; feature
               Featured project
             </span>
           )}
-          <div className="mt-5">
+          <div
+            data-details
+            className="mt-4 rounded-2xl border border-white/20 bg-midnight-deep/85 p-4 shadow-[0_18px_50px_-18px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-xl sm:p-5 [&_p:last-of-type]:text-white/85"
+          >
             <ProjectDetails project={project} link={false} />
           </div>
         </div>

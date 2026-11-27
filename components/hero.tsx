@@ -72,7 +72,7 @@ export function Hero() {
             "radial-gradient(70% 60% at 62% 78%, rgba(15,127,196,0.55), transparent 70%), radial-gradient(50% 40% at 10% 0%, rgba(15,127,196,0.18), transparent 70%)",
         }}
       />
-      <h1 className="sr-only">Fast doesn&apos;t have to look cheap. Justin Diango, landing page designer in Dubai.</h1>
+      <h1 className="sr-only">Built to make an impact. Justin Diango, landing page designer in Dubai.</h1>
 
       {/* Headline: lines 1–2 sit behind the portrait, "cheap." in front. */}
       <div aria-hidden="true" className="display pointer-events-none absolute inset-x-0 top-[17svh] text-[clamp(3.3rem,11.2vw,12.5rem)] md:text-[clamp(3.6rem,7.2vw,8.6rem)]">
@@ -81,7 +81,7 @@ export function Hero() {
           <div
             key={line}
             data-line={i}
-            className={`relative w-fit ${i === 2 ? "z-30" : "z-[1]"}`}
+            className={`relative w-fit ${i === hero.headline.length - 1 ? "z-30" : "z-[1]"}`}
           >
             <span data-line-mask className="-mx-[0.08em] block overflow-hidden px-[0.08em] pb-[0.06em]">
               <span data-line-inner className="block will-change-transform">

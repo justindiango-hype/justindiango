@@ -27,3 +27,6 @@ pnpm-debug.log*
 .DS_Store
 *.suo
 *.sw?
+
+# iCloud-ignored deps (project lives in ~/Documents)
+node_modules.nosync

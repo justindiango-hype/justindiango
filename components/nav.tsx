@@ -12,7 +12,7 @@ export function Nav() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-5 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8">
       <div className="mx-auto flex h-12 max-w-[90rem] items-center justify-between">
-        <a href="#top" aria-label="Justin Diango, back to top" className="pointer-events-auto">
+        <a href="#top" data-nav-logo aria-label="Justin Diango, back to top" className="pointer-events-auto">
           <Logo className="h-6 w-auto text-white sm:h-7" />
         </a>
         <nav data-nav-right aria-label="Main" className="pointer-events-auto flex items-center gap-1.5 sm:gap-2">

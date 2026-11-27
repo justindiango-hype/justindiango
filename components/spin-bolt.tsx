@@ -9,6 +9,8 @@ export type SpinBoltHandle = {
   kick: (amount?: number) => void;
   /** Hold an extra spin speed (degrees per second) until changed. */
   setSpin: (extra: number) => void;
+  /** Stop drawing while the bolt is not visible. */
+  setPaused: (paused: boolean) => void;
 };
 
 /**
@@ -26,11 +28,13 @@ export const SpinBolt = forwardRef<SpinBoltHandle, { className?: string; speed?:
   const boost = useRef(0);
   const extra = useRef(0);
 
+  const paused = useRef(false);
   useImperativeHandle(
     ref,
     () => ({
       kick: (amount = 1400) => (boost.current = Math.max(boost.current, amount)),
       setSpin: (v: number) => (extra.current = v),
+      setPaused: (v: boolean) => (paused.current = v),
     }),
     [],
   );
@@ -134,7 +138,10 @@ export const SpinBolt = forwardRef<SpinBoltHandle, { className?: string; speed?:
       raf = requestAnimationFrame(tick);
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (document.hidden) return;
+      if (document.hidden || paused.current) {
+        lastY = window.scrollY;
+        return;
+      }
       // Scroll speed adds spin.
       const y = window.scrollY;
       const v = Math.abs(y - lastY) / Math.max(dt, 0.001);

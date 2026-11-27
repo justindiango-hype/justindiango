@@ -23,14 +23,14 @@ export const site = {
 export const hero = {
   // One item per line.
   // *word* = acid yellow, electrocuted every 2 seconds.
-  headline: ["*Fast* doesn't", "have to look", "cheap."],
-  sub: "Need a landing page?",
+  headline: ["Built to", "make an", "*impact.*"],
+  sub: "Let's Make It Happen.",
   primaryCta: { label: "See the work", href: "#work" },
   secondaryCta: { label: "Let's talk", href: "#contact" },
 };
 
 export const intro = {
-  statement: "A business mind with a designer's eye. Cebu-born, *Dubai-based.*",
+  statement: "A business mindset. A passion for building. Cebu-born, *Dubai-based.*",
   stackLabel: "Built with",
   // Names must match lib/logos.ts (names without a logo show as text).
   stack: [
@@ -54,11 +54,11 @@ export type Project = {
   location: string;
   /** Short line under the name. */
   summary: string;
-  /** File name (without extension) in public/work/: a .webp cover and a .mp4 recording. */
-  media?: string;
-  /** Cover image to use when there's no recording yet. */
-  cover?: string;
-  /** Live site link, optional. */
+  /** Screenshot in public/work/ (shown on the card and while the live preview loads). */
+  image?: string;
+  /** Address of the live site: opened as a real, scrollable preview in the popup. Leave out for private tools. */
+  live?: string;
+  /** "Visit site" link, optional. */
   url?: string;
   /** e.g. 10 → "Live in 10 days". Optional. */
   liveInDays?: number;
@@ -67,68 +67,75 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "Titan Technologies",
+    category: "Technology Company",
+    location: "Cebu, Philippines",
+    summary: "A sharp, credible page built to present its services and win new business.",
+    image: "/work/titan-technologies.jpg",
+    live: "https://justindiango-hype.github.io/titan-tech/",
+    featured: true,
+  },
+  {
+    name: "Stats Hub",
+    category: "Internal Team Dashboard",
+    location: "Dubai, UAE",
+    summary: "Where the team logs and tracks company stats. Private, so the numbers are blurred.",
+    image: "/work/stats-hub.jpg",
+  },
+  {
     name: "Beacon UAE",
     category: "Company Setup & Corporate Services",
     location: "Business Bay, Dubai",
     summary: "Business setup, visas, PRO and tax, told as one clear path from idea to licence.",
-    media: "beacon-uae-v2",
-    featured: true,
+    image: "/work/beacon-uae.jpg",
+    live: "https://justindiango-hype.github.io/beacon-uae-website/",
   },
   {
     name: "Christian Lawas",
     category: "Photographer Portfolio",
     location: "Dubai, UAE",
     summary: "Weddings, maternity, portraits, real estate and events.",
-    media: "christian-lawas-photographer",
+    image: "/work/christian-lawas.jpg",
+    live: "https://justindiango-hype.github.io/christianlawas/",
   },
   {
     name: "Beacon PRO Services",
     category: "Monthly PRO & Government Admin",
     location: "Dubai, UAE",
     summary: "Faster approvals, zero paperwork hassle.",
-    media: "beacon-pro-services",
+    image: "/work/beacon-pro-services.jpg",
+    live: "https://justindiango-hype.github.io/pro-website/",
   },
   {
     name: "Emirates Business Club",
     category: "Private Founders' Network",
     location: "Global",
     summary: "From every continent, one meeting point.",
-    media: "emirates-business-club",
+    image: "/work/emirates-business-club.jpg",
+    live: "https://justinbeacon.github.io/emiratesbusinessclub/",
   },
   {
     name: "Golden Visa For You",
     category: "UAE Golden Visa Services",
     location: "Dubai, UAE",
     summary: "Dubai property Golden Visa in 72 hours.",
-    media: "golden-visa-for-you",
+    image: "/work/golden-visa-for-you.jpg",
+    live: "https://justindiango-hype.github.io/goldenvisa/",
   },
   {
     name: "Drive Zone Auto Main",
     category: "Chassis Repair & Frame Alignment",
     location: "Sharjah, UAE",
     summary: "Clear services, trust signals and booking in a tap.",
-    media: "drive-zone-auto-main",
-  },
-  {
-    name: "Manara Properties",
-    category: "Real Estate Brokerage",
-    location: "Dubai, UAE",
-    summary: "A listings-led page built to capture buyer and investor enquiries.",
-    cover: "/work/manara-properties.webp",
-  },
-  {
-    name: "Titan Technologies",
-    category: "Technology Company",
-    location: "Cebu, Philippines",
-    summary: "A sharp, credible page built to present its services and win new business.",
-    cover: "/work/titan-technologies.webp",
+    image: "/work/drive-zone-auto-main.jpg",
+    live: "https://justindiango-hype.github.io/drive-zone-website/",
   },
 ];
 
 export const work = {
   label: "Selected work",
   sub: "Landing pages for businesses around the world: company setup, real estate, automotive, visas, premium memberships and more.",
-  title: "The *work.*",
+  title: "*Proof.*",
   year: "2026 projects",
 };
 
