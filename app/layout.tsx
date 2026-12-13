@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { site } from "@/content/site";
 
 const montserrat = localFont({
   src: "./fonts/montserrat-latin-wght-normal.woff2",
@@ -31,6 +32,35 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["og.jpg"] },
 };
 
+// Structured data (Person + WebSite). Built from content/site.ts and NEXT_PUBLIC_SITE_URL,
+// so when you move to a custom domain only that env var changes.
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: site.name,
+      url: `${SITE_URL}/`,
+      image: `${SITE_URL}${site.portrait}`,
+      jobTitle: "Landing page designer",
+      description: DESCRIPTION,
+      address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
+      sameAs: site.socials.map((s) => s.href),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: site.name,
+      description: DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+  ],
+};
+
 export const viewport: Viewport = {
   themeColor: "#01047B",
   viewportFit: "cover",
@@ -42,9 +72,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Warm up the connections the live project previews use */}
         <link rel="preconnect" href="https://justindiango-hype.github.io" />
-        <link rel="preconnect" href="https://justinbeacon.github.io" />
+        <link rel="preconnect" href="https://beaconuae.com" />
+        <link rel="preconnect" href="https://emiratesbusiness.club" />
       </head>
       <body className="font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
         {children}
         <div aria-hidden="true" className="grain" />
       </body>

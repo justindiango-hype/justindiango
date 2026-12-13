@@ -88,7 +88,7 @@ export const projects: Project[] = [
     location: "Business Bay, Dubai",
     summary: "Business setup, visas, PRO and tax, told as one clear path from idea to licence.",
     image: "/work/beacon-uae.jpg",
-    live: "https://justindiango-hype.github.io/beacon-uae-website/",
+    live: "https://beaconuae.com/",
   },
   {
     name: "Christian Lawas",
@@ -104,7 +104,7 @@ export const projects: Project[] = [
     location: "Dubai, UAE",
     summary: "Faster approvals, zero paperwork hassle.",
     image: "/work/beacon-pro-services.jpg",
-    live: "https://justindiango-hype.github.io/pro-website/",
+    live: "https://beaconuae.com/pro/",
   },
   {
     name: "Emirates Business Club",
@@ -112,7 +112,7 @@ export const projects: Project[] = [
     location: "Global",
     summary: "From every continent, one meeting point.",
     image: "/work/emirates-business-club.jpg",
-    live: "https://justinbeacon.github.io/emiratesbusinessclub/",
+    live: "https://emiratesbusiness.club/",
   },
   {
     name: "Golden Visa For You",
