@@ -23,7 +23,7 @@ export function ProjectFrame({ project, sizes, priority = false }: { project: Pr
         {project.image ? (
           <Image
             src={asset(project.image)}
-            alt={`${project.name} ${project.live ? "landing page" : "dashboard (numbers blurred)"}`}
+            alt={`${project.name} ${project.live ? "website" : "dashboard (numbers blurred)"}`}
             fill
             sizes={sizes}
             priority={priority}

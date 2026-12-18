@@ -34,12 +34,12 @@ export const intro = {
   stackLabel: "Built with",
   // Names must match lib/logos.ts (names without a logo show as text).
   stack: [
-    "Claude Code",
     "Next.js",
     "React",
     "TypeScript",
     "Tailwind CSS",
     "GSAP",
+    "Three.js",
     "Node.js",
     "JSON",
     "GitHub",
@@ -134,7 +134,7 @@ export const projects: Project[] = [
 
 export const work = {
   label: "Selected work",
-  sub: "Landing pages for businesses around the world: company setup, real estate, automotive, visas, premium memberships and more.",
+  sub: "Websites for businesses around the world: company setup, real estate, automotive, visas, premium memberships and more.",
   title: "*Proof.*",
   year: "2026 projects",
 };

@@ -11,7 +11,7 @@ const montserrat = localFont({
 });
 
 const TITLE = "Justin Diango — Fast doesn't have to look cheap";
-const DESCRIPTION = "Story-driven landing pages, designed and live in days. Justin Diango, landing page designer in Dubai.";
+const DESCRIPTION = "Story-driven websites, designed and live in days. Justin Diango, web designer and developer in Dubai.";
 
 export const metadata: Metadata = {
   // Set NEXT_PUBLIC_SITE_URL to your live address, including the repo folder on GitHub Pages (the Action does this).
@@ -44,7 +44,7 @@ const jsonLd = {
       name: site.name,
       url: `${SITE_URL}/`,
       image: `${SITE_URL}${site.portrait}`,
-      jobTitle: "Landing page designer",
+      jobTitle: "Web designer and developer",
       description: DESCRIPTION,
       address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
       sameAs: site.socials.map((s) => s.href),

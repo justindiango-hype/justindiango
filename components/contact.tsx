@@ -150,7 +150,7 @@ export function Contact() {
       <footer className="mt-auto border-t border-white/10 bg-midnight-deep/60">
         <div className="mx-auto flex max-w-[90rem] flex-col gap-6 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <Logo className="h-7 w-auto text-white" />
-          <p className="text-xs font-semibold text-white/50">© 2026 Justin Diango · Designed &amp; built in Dubai with Claude Code</p>
+          <p className="text-xs font-semibold text-white/50">© 2026 Justin Diango · Designed &amp; built in Dubai</p>
           <a href="#top" className="text-xs font-bold uppercase tracking-[0.18em] text-white/60 transition-colors hover:text-acid">
             Back to top ↑
           </a>

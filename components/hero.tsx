@@ -72,7 +72,7 @@ export function Hero() {
             "radial-gradient(70% 60% at 62% 78%, rgba(15,127,196,0.55), transparent 70%), radial-gradient(50% 40% at 10% 0%, rgba(15,127,196,0.18), transparent 70%)",
         }}
       />
-      <h1 className="sr-only">Built to make an impact. Justin Diango, landing page designer in Dubai.</h1>
+      <h1 className="sr-only">Built to make an impact. Justin Diango, web designer and developer in Dubai.</h1>
 
       {/* Headline: lines 1–2 sit behind the portrait, "cheap." in front. */}
       <div aria-hidden="true" className="display pointer-events-none absolute inset-x-0 top-[17svh] text-[clamp(3.3rem,11.2vw,12.5rem)] md:text-[clamp(3.6rem,7.2vw,8.6rem)]">
